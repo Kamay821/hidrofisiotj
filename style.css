@@ -25,7 +25,7 @@
     
     /* Spacing & Sizes */
     --max-width: 1200px;
-    --section-pad: 6rem;
+    --section-pad: clamp(4rem, 10vw, 6rem);
     --radius-sm: 0.5rem;
     --radius-md: 1rem;
     --radius-lg: 1.5rem;
@@ -189,7 +189,7 @@
   }
   
   .section-header h2 {
-    font-size: 2.5rem;
+    font-size: clamp(2rem, 6vw, 2.5rem);
     margin-bottom: 1rem;
     color: var(--clr-primary-900);
   }
@@ -292,8 +292,11 @@
     font-size: 2rem;
     color: white;
     cursor: pointer;
+    z-index: 1001; /* Above nav links */
+    transition: var(--transition-normal);
   }
   .navbar.scrolled .mobile-menu-btn { color: var(--clr-text-900); }
+  .mobile-menu-btn.active { color: var(--clr-text-900); }
   
   /* ==========================================================================
      Hero Section
@@ -339,7 +342,7 @@
   }
   
   .hero-text h2 {
-    font-size: 3.5rem;
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
     font-weight: 800;
     margin-bottom: 1.5rem;
     color: white;
@@ -351,7 +354,7 @@
   }
   
   .hero-text p {
-    font-size: 1.25rem;
+    font-size: clamp(1rem, 3vw, 1.25rem);
     margin-bottom: 2rem;
     opacity: 0.9;
   }
@@ -401,7 +404,7 @@
   
   .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: 2rem;
   }
   
@@ -491,7 +494,7 @@
   }
   
   .split-content h2 {
-    font-size: 2.5rem;
+    font-size: clamp(2rem, 6vw, 2.5rem);
     margin-bottom: 1.5rem;
     color: var(--clr-primary-900);
   }
@@ -551,7 +554,7 @@
   }
   
   .contact-info h2 {
-    font-size: 2.5rem;
+    font-size: clamp(2rem, 6vw, 2.5rem);
     margin-bottom: 1rem;
   }
   
@@ -748,7 +751,35 @@
   
   @media (max-width: 768px) {
     .nav-links {
-      display: none; /* Add mobile menu JS later if needed */
+      position: fixed;
+      top: 0;
+      right: -100%;
+      height: 100vh;
+      width: 100%;
+      max-width: 320px;
+      background-color: var(--clr-surface-100);
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 6rem 2rem 2rem;
+      box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+      transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      gap: 1.5rem;
+    }
+    
+    .nav-links.active {
+      right: 0;
+    }
+
+    .nav-links a:not(.btn) {
+      color: var(--clr-text-900);
+      font-size: 1.25rem;
+      width: 100%;
+      padding-block: 0.5rem;
+    }
+
+    .nav-links .btn {
+      width: 100%;
+      margin-top: 1rem;
     }
     
     .mobile-menu-btn {
@@ -761,6 +792,11 @@
     
     .hero-cta {
       flex-direction: column;
+      gap: 1rem;
+    }
+
+    .hero-cta .btn {
+      width: 100%;
     }
     
     .section-header h2 {
@@ -768,11 +804,56 @@
     }
     
     .contact-info {
-      padding: 2rem;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .info-item {
+      flex-direction: column;
+      gap: 1rem;
     }
     
     .footer-content {
       grid-template-columns: 1fr;
-      gap: 2rem;
+      gap: 2.5rem;
     }
+  }
+
+  @media (max-width: 480px) {
+    .split-content {
+      padding: 3rem 1.5rem;
+    }
+    
+    .hero-text {
+      text-align: center;
+    }
+
+    .convenios-logos {
+      justify-content: center;
+    }
+    
+    .convenios span:first-child {
+      text-align: center;
+    }
+
+    .info-item {
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  /* Overlay for mobile active menu */
+  .menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+    z-index: 990;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  .menu-overlay.active {
+    opacity: 1;
+    pointer-events: all;
   }
