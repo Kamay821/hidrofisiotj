@@ -2,76 +2,79 @@
 import './style.css'
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Navbar scroll effect
+  // Header shadow on scroll
   const navbar = document.querySelector('.navbar');
-  
+
   const handleScroll = () => {
-    if (window.scrollY > 50) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
   };
-  
-  window.addEventListener('scroll', handleScroll);
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll(); // Trigger on load
 
-  // Intersection Observer for Scroll Animations
-  const observerOptions = {
-    root: null,
-    rootMargin: '0px',
-    threshold: 0.15
-  };
+  // Scroll reveal (falls back to visible if motion is reduced or observer unsupported)
+  const revealEls = document.querySelectorAll('.reveal');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const observer = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target); // Optional: stop observing once animated
-      }
-    });
-  }, observerOptions);
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(el => el.classList.add('visible'));
+  } else {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-  const animatedElements = document.querySelectorAll('.animate-fade-up');
-  animatedElements.forEach(el => observer.observe(el));
+    revealEls.forEach(el => observer.observe(el));
+  }
 
-  // Mobile Menu Logic
+  // Mobile menu
   const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
   const navLinks = document.querySelector('.nav-links');
   const menuOverlay = document.querySelector('.menu-overlay');
 
-  const toggleMenu = () => {
-    const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
-    mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
-    navLinks.classList.toggle('active');
-    menuOverlay.classList.toggle('active');
-    mobileMenuBtn.classList.toggle('active');
-    
-    // Change icon from list to X
+  const setMenu = (open) => {
+    mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    mobileMenuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    navLinks.classList.toggle('active', open);
+    menuOverlay.classList.toggle('active', open);
+
     const icon = mobileMenuBtn.querySelector('i');
-    if (!isExpanded) {
-      icon.classList.remove('ph-list');
-      icon.classList.add('ph-x');
-      document.body.style.overflow = 'hidden'; // Prevent background scrolling
-    } else {
-      icon.classList.remove('ph-x');
-      icon.classList.add('ph-list');
-      document.body.style.overflow = ''; // Restore scrolling
-    }
+    icon.classList.toggle('ph-x', open);
+    icon.classList.toggle('ph-list', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
   };
 
   if (mobileMenuBtn && navLinks && menuOverlay) {
-    mobileMenuBtn.addEventListener('click', toggleMenu);
-    menuOverlay.addEventListener('click', toggleMenu);
+    const isOpen = () => mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+
+    mobileMenuBtn.addEventListener('click', () => setMenu(!isOpen()));
+    menuOverlay.addEventListener('click', () => setMenu(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) {
+        setMenu(false);
+        mobileMenuBtn.focus();
+      }
+    });
 
     // Close menu when clicking any navigation link
-    const navItems = navLinks.querySelectorAll('a');
-    navItems.forEach(item => {
+    navLinks.querySelectorAll('a').forEach(item => {
       item.addEventListener('click', () => {
-        if (navLinks.classList.contains('active')) {
-          toggleMenu();
-        }
+        if (isOpen()) setMenu(false);
       });
     });
   }
+
+  // FAQ: keep only one answer open at a time
+  const faqItems = document.querySelectorAll('.faq-list details');
+  faqItems.forEach(item => {
+    item.addEventListener('toggle', () => {
+      if (item.open) {
+        faqItems.forEach(other => { if (other !== item) other.open = false; });
+      }
+    });
+  });
 });

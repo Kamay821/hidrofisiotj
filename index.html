@@ -4,251 +4,522 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hidrofisio | Estética & Saúde</title>
+  <title>Hidrofisio | Fisioterapia, Hidroterapia, Pilates e Estética em Barra de São João</title>
   <meta name="description"
-    content="Clínica de Fisioterapia, Hidroterapia, RPG, Pilates, Acupuntura e Estética. Transforme seu bem-estar com a água no Jardim Vila da Prata." />
+    content="Clínica de Fisioterapia, Hidroterapia em piscina aquecida, Pilates, RPG, Acupuntura e Estética em Barra de São João, Casimiro de Abreu - RJ. Atendimento individualizado. Agende sua avaliação pelo WhatsApp." />
+  <meta name="theme-color" content="#1b6ca8" />
+  <meta property="og:title" content="Hidrofisio | Estética & Saúde" />
+  <meta property="og:description"
+    content="Fisioterapia, hidroterapia em piscina aquecida, pilates, RPG, acupuntura e estética. Viva sem dor com atendimento humanizado." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/hero.png" />
+  <meta property="og:locale" content="pt_BR" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
 
   <!-- Phosphor Icons -->
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
   <link rel="stylesheet" href="./style.css">
+
+  <!-- Structured data for local search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PhysicalTherapy",
+    "name": "Hidrofisio Estética & Saúde",
+    "image": "/assets/hero.png",
+    "telephone": "+55 22 99221-5762",
+    "url": "https://hidrofisiotj.com.br",
+    "sameAs": ["https://www.instagram.com/hidrofisiotj/"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "R. Arnóbio Francisco de Freitas",
+      "addressLocality": "Barra de São João, Casimiro de Abreu",
+      "addressRegion": "RJ",
+      "postalCode": "28880-000",
+      "addressCountry": "BR"
+    },
+    "medicalSpecialty": "PhysicalTherapy"
+  }
+  </script>
 </head>
 
 <body>
-  <!-- Navbar -->
-  <header class="navbar">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===== Header ===== -->
+  <header class="navbar" id="topo">
     <div class="container nav-container">
-      <a href="#" class="logo">
-        <img src="/assets/logo.png" alt="Hidrofisio Logo" class="brand-logo" />
-        <div>
-          <h1>Hidrofisio</h1>
-          <span>Estética & Saúde</span>
-        </div>
+      <a href="#inicio" class="logo" aria-label="Hidrofisio - Início">
+        <span class="brand-mark"><img src="/assets/logo.png" alt="" width="500" height="500" /></span>
+        <span class="brand-text">
+          <strong>Hidrofisio</strong>
+          <small>Estética &amp; Saúde</small>
+        </span>
       </a>
-      <nav class="nav-links">
-        <a href="#inicio">Início</a>
+
+      <nav class="nav-links" id="menu" aria-label="Navegação principal">
         <a href="#servicos">Serviços</a>
-        <a href="https://www.instagram.com/hidrofisiotj/" target="_blank" aria-label="Instagram da Clínica">
-          <i class="ph-bold ph-instagram-logo" style="font-size: 1.5rem;"></i>
+        <a href="#hidroterapia">Hidroterapia</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#contato">Contato</a>
+        <a href="https://wa.me/5522992215762?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Hidrofisio."
+          target="_blank" rel="noopener" class="btn btn-whatsapp nav-cta">
+          <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i> Agendar avaliação
         </a>
-        <a href="https://wa.me/5522992215762" target="_blank" class="btn btn-primary">Agendar Avaliação</a>
       </nav>
-      <button class="mobile-menu-btn" aria-label="Abrir Menu" aria-expanded="false"><i class="ph ph-list"></i></button>
+
+      <button class="mobile-menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <i class="ph ph-list" aria-hidden="true"></i>
+      </button>
     </div>
   </header>
 
-  <!-- Mobile Menu Overlay Background -->
   <div class="menu-overlay"></div>
 
-  <main>
-    <!-- Hero Section -->
+  <main id="conteudo">
+    <!-- ===== Hero ===== -->
     <section id="inicio" class="hero">
-      <div class="hero-bg">
-        <img src="/assets/hero.png" alt="Piscina de Hidroterapia" />
-        <div class="hero-overlay"></div>
-      </div>
-      <div class="container hero-content">
-        <div class="hero-text animate-fade-up">
-          <div class="badge">Clínica Especializada</div>
-          <h2>Transforme seu <span>bem-estar</span> com a água!</h2>
-          <p>Atendimento humanizado e individualizado. Reabilitação funcional, alívio de dores e melhora na sua
-            qualidade de vida no Jardim Vila da Prata.</p>
+      <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
+      <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-text reveal">
+          <span class="eyebrow"><i class="ph-fill ph-map-pin" aria-hidden="true"></i> Barra de São João · Casimiro de Abreu - RJ</span>
+          <h1>Viva <span class="hl">sem dor</span> com fisioterapia, hidroterapia e pilates</h1>
+          <p class="lead">
+            Na Hidrofisio você cuida do corpo com atendimento individualizado, piscina aquecida e um time que
+            acompanha sua evolução de perto. Reabilitação, alívio de dores, postura e estética em um só lugar.
+          </p>
+
           <div class="hero-cta">
-            <a href="https://wa.me/5522992215762" target="_blank" class="btn btn-large btn-primary">
-              Falar no WhatsApp <i class="ph-bold ph-whatsapp-logo"></i>
+            <a href="https://wa.me/5522992215762?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Hidrofisio."
+              target="_blank" rel="noopener" class="btn btn-large btn-whatsapp">
+              <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i> Agendar pelo WhatsApp
             </a>
-            <a href="#servicos" class="btn btn-large btn-outline">Conhecer Serviços</a>
+            <a href="#servicos" class="btn btn-large btn-ghost">
+              Ver tratamentos <i class="ph-bold ph-arrow-down" aria-hidden="true"></i>
+            </a>
           </div>
 
-          <div class="convenios">
-            <span>Convênios aceitos:</span>
-            <div class="convenios-logos">
-              <span class="convenio-tag">Unimed</span>
-              <span class="convenio-tag">Bradesco</span>
-              <span class="convenio-tag">Petrobras</span>
+          <ul class="hero-points">
+            <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i> Atendimento humanizado</li>
+            <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i> Aceitamos convênios</li>
+            <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i> Piscina aquecida</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal" style="--delay: .15s">
+          <div class="hero-arch">
+            <img src="/assets/hero.png" alt="Piscina aquecida da Hidrofisio com materiais de hidroginástica"
+              width="480" height="542" fetchpriority="high" />
+          </div>
+          <div class="float-card float-card-a">
+            <span class="fc-icon"><i class="ph-fill ph-thermometer-hot" aria-hidden="true"></i></span>
+            <div>
+              <strong>Piscina aquecida</strong>
+              <small>Conforto e menos impacto</small>
+            </div>
+          </div>
+          <div class="float-card float-card-b">
+            <span class="fc-icon fc-icon-green"><i class="ph-fill ph-hand-heart" aria-hidden="true"></i></span>
+            <div>
+              <strong>Cuidado individual</strong>
+              <small>Tratamento sob medida</small>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Services Section -->
+    <!-- ===== Trust bar ===== -->
+    <section class="trust" aria-label="Diferenciais da clínica">
+      <div class="container">
+        <ul class="trust-grid reveal">
+          <li>
+            <span class="trust-icon"><i class="ph-fill ph-heart" aria-hidden="true"></i></span>
+            <div><strong>Atendimento humanizado</strong><span>Escuta, afeto e plano individual</span></div>
+          </li>
+          <li>
+            <span class="trust-icon"><i class="ph-fill ph-waves" aria-hidden="true"></i></span>
+            <div><strong>Hidroterapia</strong><span>Piscina com água aquecida</span></div>
+          </li>
+          <li>
+            <span class="trust-icon"><i class="ph-fill ph-identification-card" aria-hidden="true"></i></span>
+            <div><strong>Unimed · Bradesco · Petrobras</strong><span>Convênios aceitos</span></div>
+          </li>
+          <li>
+            <span class="trust-icon"><i class="ph-fill ph-calendar-check" aria-hidden="true"></i></span>
+            <div><strong>Segunda a sexta</strong><span>Fisioterapia com hora marcada</span></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Services ===== -->
     <section id="servicos" class="services section">
       <div class="container">
-        <div class="section-header animate-fade-up">
-          <h2>Nossas Especialidades</h2>
-          <p>Tratamentos completos para sua recuperação, fortalecimento e estética.</p>
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow-soft">O que fazemos</span>
+          <h2>Tratamentos para cada fase da sua recuperação</h2>
+          <p>Da reabilitação ao bem-estar e à autoestima: escolha o cuidado ideal ou fale com a gente para indicarmos o melhor caminho.</p>
         </div>
 
         <div class="services-grid">
-          <!-- Hidroterapia & Hidroginástica -->
-          <div class="service-card animate-fade-up" style="--delay: 0.1s">
-            <div class="service-icon"><i class="ph-fill ph-waves"></i></div>
-            <h3>Hidroginástica & Hidroterapia</h3>
-            <p>A piscina aquecida é o espaço ideal para cuidar de você! Melhora a circulação, reduz impacto e acelera a
-              recuperação de forma segura e divertida.</p>
-          </div>
-
-          <!-- Fisioterapia -->
-          <div class="service-card animate-fade-up" style="--delay: 0.2s">
-            <div class="service-icon"><i class="ph-fill ph-person-arms-spread"></i></div>
+          <article class="service-card reveal" style="--delay: .05s">
+            <span class="service-icon"><i class="ph-fill ph-person-arms-spread" aria-hidden="true"></i></span>
             <h3>Fisioterapia</h3>
-            <p>Tratamento de dores, reabilitação funcional e melhora da mobilidade corporal através de um atendimento
-              afetuoso e individualizado.</p>
-          </div>
+            <p>Tratamento de dores, reabilitação funcional e melhora da mobilidade com atendimento afetuoso e individualizado.</p>
+            <a class="card-link" target="_blank" rel="noopener"
+              href="https://wa.me/5522992215762?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Fisioterapia.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F">
+              Agendar <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
 
-          <!-- Pilates -->
-          <div class="service-card animate-fade-up" style="--delay: 0.3s">
-            <div class="service-icon"><i class="ph-fill ph-person-simple-tai-chi"></i></div>
+          <article class="service-card reveal" style="--delay: .1s">
+            <span class="service-icon"><i class="ph-fill ph-waves" aria-hidden="true"></i></span>
+            <h3>Hidroterapia &amp; Hidroginástica</h3>
+            <p>Exercícios na piscina aquecida que melhoram a circulação, reduzem o impacto e aceleram a recuperação com segurança.</p>
+            <a class="card-link" target="_blank" rel="noopener"
+              href="https://wa.me/5522992215762?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Hidroterapia%20ou%20Hidrogin%C3%A1stica.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F">
+              Agendar <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="service-card reveal" style="--delay: .15s">
+            <span class="service-icon"><i class="ph-fill ph-person-simple-tai-chi" aria-hidden="true"></i></span>
             <h3>Pilates</h3>
-            <p>Melhore sua postura, aumente a flexibilidade e ganhe força. Excelente aliado na recuperação de lesões e
-              alívio de tensões musculares.</p>
-          </div>
+            <p>Mais postura, flexibilidade e força. Um grande aliado na recuperação de lesões e no alívio de tensões musculares.</p>
+            <a class="card-link" target="_blank" rel="noopener"
+              href="https://wa.me/5522992215762?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Pilates.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F">
+              Agendar <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
 
-          <!-- RPG -->
-          <div class="service-card animate-fade-up" style="--delay: 0.4s">
-            <div class="service-icon"><i class="ph-fill ph-person-simple"></i></div>
+          <article class="service-card reveal" style="--delay: .05s">
+            <span class="service-icon"><i class="ph-fill ph-person-simple" aria-hidden="true"></i></span>
             <h3>R.P.G.</h3>
-            <p>Reeducação Postural Global. Alinhe sua postura com tratamento personalizado para o alívio profundo de
-              dores nas costas, ombros e pescoço.</p>
-          </div>
+            <p>Reeducação Postural Global em horários individuais, para alinhar o corpo e aliviar dores nas costas, ombros e pescoço.</p>
+            <a class="card-link" target="_blank" rel="noopener"
+              href="https://wa.me/5522992215762?text=Ol%C3%A1!%20Tenho%20interesse%20em%20RPG.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F">
+              Agendar <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
 
-          <!-- Acupuntura -->
-          <div class="service-card animate-fade-up" style="--delay: 0.5s">
-            <div class="service-icon"><i class="ph-fill ph-needle"></i></div>
+          <article class="service-card reveal" style="--delay: .1s">
+            <span class="service-icon"><i class="ph-fill ph-needle" aria-hidden="true"></i></span>
             <h3>Acupuntura</h3>
-            <p>Equilíbrio energético e alívio natural de dores crônicas e estresse, promovendo o bem-estar sistêmico do
-              seu corpo.</p>
-          </div>
+            <p>Equilíbrio e alívio natural de dores crônicas e do estresse, promovendo bem-estar para o corpo todo.</p>
+            <a class="card-link" target="_blank" rel="noopener"
+              href="https://wa.me/5522992215762?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Acupuntura.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F">
+              Agendar <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
 
-          <!-- Estética -->
-          <div class="service-card animate-fade-up" style="--delay: 0.6s">
-            <div class="service-icon"><i class="ph-fill ph-sparkle"></i></div>
+          <article class="service-card reveal" style="--delay: .15s">
+            <span class="service-icon"><i class="ph-fill ph-sparkle" aria-hidden="true"></i></span>
             <h3>Estética</h3>
-            <p>Tratamentos estéticos faciais e corporais focados em elevar sua autoestima, com tecnologia e cuidado
-              profissional.</p>
-          </div>
+            <p>Tratamentos faciais e corporais com tecnologia e cuidado profissional para elevar sua autoestima.</p>
+            <a class="card-link" target="_blank" rel="noopener"
+              href="https://wa.me/5522992215762?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Est%C3%A9tica.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F">
+              Agendar <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Aqua Benefits Section -->
-    <section id="hidroterapia" class="aqua-benefits section padding-0">
-      <div class="split-layout">
-        <div class="split-image">
-          <img src="/assets/hero.png" alt="Detalhe piscina aquecida" />
+    <!-- ===== Pain point / Fisioterapia ===== -->
+    <section class="pain section" id="fisioterapia">
+      <div class="container split">
+        <div class="split-media reveal">
+          <div class="photo-frame">
+            <img src="/assets/physio.png" alt="Fisioterapeuta aplicando tratamento com aparelho nas costas de paciente"
+              width="849" height="863" loading="lazy" />
+          </div>
         </div>
-        <div class="split-content">
-          <div class="badge badge-blue">O Poder da Água Aquecida</div>
-          <h2>Aqui, a água vai além de um simples exercício.</h2>
-          <p>Nossa piscina com água aquecida é o ambiente perfeito para as aulas de hidroginástica e hidroterapia,
-            proporcionando conforto e benefícios extra para sua recuperação.</p>
 
-          <ul class="benefits-list">
-            <li><i class="ph-bold ph-check-circle"></i> Melhora a circulação e alívio de tensões</li>
-            <li><i class="ph-bold ph-check-circle"></i> Reduz drasticamente o impacto nas articulações</li>
-            <li><i class="ph-bold ph-check-circle"></i> Acelera o processo de recuperação e reabilitação</li>
-            <li><i class="ph-bold ph-check-circle"></i> Proporciona muito mais conforto durante os exercícios</li>
-            <li><i class="ph-bold ph-check-circle"></i> Reabilitação com supervisão especializada</li>
+        <div class="split-copy reveal" style="--delay: .1s">
+          <span class="eyebrow eyebrow-soft">Fisioterapia</span>
+          <h2>Não é normal sentir dor. <span class="hl">Se tem dor, tem que tratar.</span></h2>
+          <p>
+            Conviver com dor não precisa ser rotina. Fazemos uma avaliação cuidadosa para entender a origem do
+            problema e montar um tratamento pensado só para você.
+          </p>
+
+          <h3 class="list-title">Atendemos queixas como:</h3>
+          <ul class="check-grid">
+            <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i> Dores nas costas e na coluna</li>
+            <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i> Dor no pescoço e nos ombros</li>
+            <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i> Recuperação de lesões</li>
+            <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i> Rigidez e perda de mobilidade</li>
+            <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i> Má postura e tensão muscular</li>
+            <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i> Dores crônicas e estresse</li>
           </ul>
 
-          <p class="highlight-text">Venha descobrir como a água pode ser sua aliada na recuperação e no fortalecimento!
+          <a href="https://wa.me/5522992215762?text=Ol%C3%A1!%20Estou%20com%20dor%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o."
+            target="_blank" rel="noopener" class="btn btn-large btn-whatsapp">
+            <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i> Quero tratar minha dor
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Hidroterapia ===== -->
+    <section id="hidroterapia" class="aqua section">
+      <svg class="wave wave-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,40 C240,90 480,0 720,30 C960,60 1200,90 1440,30 L1440,0 L0,0 Z"></path>
+      </svg>
+
+      <div class="container aqua-grid">
+        <div class="aqua-copy reveal">
+          <span class="eyebrow eyebrow-light"><i class="ph-fill ph-drop" aria-hidden="true"></i> O poder da água aquecida</span>
+          <h2>Aqui, a água vai além de um simples exercício.</h2>
+          <p>
+            Nossa piscina com água aquecida é o ambiente perfeito para hidroginástica e hidroterapia: mais conforto,
+            menos impacto nas articulações e benefícios extras para a sua recuperação.
           </p>
+          <a href="https://wa.me/5522992215762?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Hidroterapia%20ou%20Hidrogin%C3%A1stica.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F"
+            target="_blank" rel="noopener" class="btn btn-large btn-white">
+            Quero conhecer a piscina <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+          </a>
         </div>
+
+        <ul class="benefit-cards">
+          <li class="reveal" style="--delay: .05s">
+            <span class="bc-icon"><i class="ph-fill ph-heartbeat" aria-hidden="true"></i></span>
+            <div><strong>Melhora a circulação</strong><span>Alívio de tensões e sensação de leveza</span></div>
+          </li>
+          <li class="reveal" style="--delay: .1s">
+            <span class="bc-icon"><i class="ph-fill ph-shield-check" aria-hidden="true"></i></span>
+            <div><strong>Reduz o impacto</strong><span>Mais proteção para as articulações</span></div>
+          </li>
+          <li class="reveal" style="--delay: .15s">
+            <span class="bc-icon"><i class="ph-fill ph-trend-up" aria-hidden="true"></i></span>
+            <div><strong>Acelera a recuperação</strong><span>Reabilitação segura e eficiente</span></div>
+          </li>
+          <li class="reveal" style="--delay: .2s">
+            <span class="bc-icon"><i class="ph-fill ph-smiley" aria-hidden="true"></i></span>
+            <div><strong>Mais conforto</strong><span>Exercícios agradáveis, até divertidos</span></div>
+          </li>
+          <li class="reveal" style="--delay: .25s">
+            <span class="bc-icon"><i class="ph-fill ph-first-aid-kit" aria-hidden="true"></i></span>
+            <div><strong>Supervisão especializada</strong><span>Acompanhamento em toda a sessão</span></div>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- Pilates / Posture Section -->
-    <section class="pilates-promo section padding-0 flex-reverse">
-      <div class="split-layout split-reverse">
-        <div class="split-image">
-          <img src="/assets/pilates.png" alt="Studio de Pilates" />
+    <!-- ===== Pilates & RPG ===== -->
+    <section class="pilates section" id="pilates">
+      <div class="container split split-reverse">
+        <div class="split-media reveal">
+          <div class="photo-frame photo-frame-alt">
+            <img src="/assets/pilates.png" alt="Estúdio de Pilates da Hidrofisio com aparelhos e bolas" width="477"
+              height="489" loading="lazy" />
+          </div>
         </div>
-        <div class="split-content">
-          <div class="badge badge-green">Pilates & RPG</div>
+
+        <div class="split-copy reveal" style="--delay: .1s">
+          <span class="eyebrow eyebrow-soft eyebrow-green">Pilates &amp; RPG</span>
           <h2>Cuidar do corpo é um passo fundamental.</h2>
-          <p>Se você está em recuperação, o Pilates pode ser o aliado que faltava! Uma excelente ferramenta na
-            fisioterapia, ajudando na recuperação de lesões, alívio de dores e fortalecimento muscular.</p>
-          <p>Já com o <strong>RPG (Reeducação Postural Global)</strong>, você tem horários individuais voltados ao
-            alinhamento do corpo e melhora da postura, essencial para alívio de dores crônicas.</p>
+          <p>
+            Se você está em recuperação, o Pilates pode ser o aliado que faltava. Já a Reeducação Postural Global
+            trabalha o alinhamento do corpo em horários individuais.
+          </p>
+
+          <div class="mini-cards">
+            <div class="mini-card">
+              <span class="mini-icon"><i class="ph-fill ph-person-simple-tai-chi" aria-hidden="true"></i></span>
+              <div>
+                <h3>Pilates</h3>
+                <p>Ajuda na recuperação de lesões, no alívio de dores e no fortalecimento muscular.</p>
+              </div>
+            </div>
+            <div class="mini-card">
+              <span class="mini-icon"><i class="ph-fill ph-person-simple" aria-hidden="true"></i></span>
+              <div>
+                <h3>R.P.G.</h3>
+                <p>Alinhamento corporal e melhora da postura, essencial para o alívio de dores crônicas.</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://wa.me/5522992215762?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Pilates%20e%20RPG.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F"
+            target="_blank" rel="noopener" class="btn btn-large btn-primary">
+            Saber mais sobre horários <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- Contact & Location (Replaces standard Contact) -->
+    <!-- ===== How it works ===== -->
+    <section id="como-funciona" class="steps section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow-soft">Como funciona</span>
+          <h2>Começar é simples</h2>
+          <p>Em três passos você sai da dor e entra em um plano de cuidado feito para você.</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step reveal" style="--delay: .05s">
+            <span class="step-num">1</span>
+            <span class="step-icon"><i class="ph-fill ph-chat-circle-text" aria-hidden="true"></i></span>
+            <h3>Fale com a gente</h3>
+            <p>Chame no WhatsApp, conte o que você sente e escolha o melhor horário.</p>
+          </li>
+          <li class="step reveal" style="--delay: .15s">
+            <span class="step-num">2</span>
+            <span class="step-icon"><i class="ph-fill ph-clipboard-text" aria-hidden="true"></i></span>
+            <h3>Faça sua avaliação</h3>
+            <p>Entendemos sua queixa, seu histórico e seus objetivos com atenção.</p>
+          </li>
+          <li class="step reveal" style="--delay: .25s">
+            <span class="step-num">3</span>
+            <span class="step-icon"><i class="ph-fill ph-sparkle" aria-hidden="true"></i></span>
+            <h3>Comece seu tratamento</h3>
+            <p>Um plano individual, com acompanhamento de perto da sua evolução.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="duvidas" class="faq section">
+      <div class="container faq-wrap">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow-soft">Dúvidas frequentes</span>
+          <h2>Ficou com alguma pergunta?</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details>
+            <summary>Quais tratamentos a Hidrofisio oferece? <i class="ph-bold ph-plus" aria-hidden="true"></i></summary>
+            <p>Fisioterapia, hidroterapia e hidroginástica em piscina aquecida, Pilates, RPG (Reeducação Postural
+              Global), acupuntura e estética facial e corporal.</p>
+          </details>
+          <details>
+            <summary>Vocês atendem por convênio? <i class="ph-bold ph-plus" aria-hidden="true"></i></summary>
+            <p>Sim, aceitamos Unimed, Bradesco e Petrobras. Para confirmar a cobertura do seu plano e do tratamento
+              desejado, é só chamar no WhatsApp.</p>
+          </details>
+          <details>
+            <summary>Como agendo minha avaliação? <i class="ph-bold ph-plus" aria-hidden="true"></i></summary>
+            <p>Pelo WhatsApp <a href="https://wa.me/5522992215762" target="_blank" rel="noopener">(22) 99221-5762</a>.
+              Conte o que você está sentindo e encontramos juntos o melhor horário.</p>
+          </details>
+          <details>
+            <summary>A hidroterapia é só para quem está lesionado? <i class="ph-bold ph-plus" aria-hidden="true"></i></summary>
+            <p>Não. Ela é ótima para reabilitação, mas também para quem busca alívio de tensões, mais condicionamento
+              e conforto nos exercícios. A água aquecida reduz o impacto nas articulações.</p>
+          </details>
+          <details>
+            <summary>Onde fica a clínica? <i class="ph-bold ph-plus" aria-hidden="true"></i></summary>
+            <p>R. Arnóbio Francisco de Freitas, Barra de São João, Casimiro de Abreu - RJ, CEP 28880-000.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Final CTA ===== -->
+    <section class="cta-band">
+      <div class="container cta-inner reveal">
+        <div>
+          <h2>Pronto para viver sem dor?</h2>
+          <p>Agende sua avaliação e dê o primeiro passo para se sentir bem no seu corpo.</p>
+        </div>
+        <a href="https://wa.me/5522992215762?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Hidrofisio."
+          target="_blank" rel="noopener" class="btn btn-large btn-whatsapp">
+          <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i> Falar no WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
     <section id="contato" class="contact section">
       <div class="container">
-        <div class="contact-wrapper">
+        <div class="contact-wrapper reveal">
           <div class="contact-info">
-            <h2>Estamos prontos para cuidar de você</h2>
-            <p>Agende sua sessão ou tire suas dúvidas entrando em contato com a nossa equipe.</p>
+            <h2>Venha nos visitar</h2>
+            <p>Estamos prontos para cuidar de você. Agende sua sessão ou tire dúvidas com a nossa equipe.</p>
 
             <div class="info-items">
               <div class="info-item">
-                <div class="icon-box"><i class="ph-fill ph-map-pin"></i></div>
+                <span class="icon-box"><i class="ph-fill ph-map-pin" aria-hidden="true"></i></span>
                 <div>
-                  <h4>Localização</h4>
+                  <h3>Localização</h3>
                   <p>R. Arnóbio Francisco de Freitas<br>Barra de São João<br>Casimiro de Abreu - RJ, 28880-000</p>
+                  <a class="text-link" target="_blank" rel="noopener"
+                    href="https://www.google.com/maps/search/?api=1&query=R.+Arn%C3%B3bio+Francisco+de+Freitas%2C+Barra+de+S%C3%A3o+Jo%C3%A3o%2C+Casimiro+de+Abreu+-+RJ">
+                    Como chegar <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+                  </a>
                 </div>
               </div>
 
               <div class="info-item">
-                <div class="icon-box"><i class="ph-fill ph-whatsapp-logo"></i></div>
+                <span class="icon-box"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i></span>
                 <div>
-                  <h4>Atendimento</h4>
-                  <p>WhatsApp: <a href="https://wa.me/5522992215762" target="_blank">(22) 99221-5762</a></p>
+                  <h3>WhatsApp</h3>
+                  <p><a class="text-link" href="https://wa.me/5522992215762" target="_blank" rel="noopener">(22) 99221-5762</a></p>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <span class="icon-box"><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i></span>
+                <div>
+                  <h3>Instagram</h3>
+                  <p><a class="text-link" href="https://www.instagram.com/hidrofisiotj/" target="_blank" rel="noopener">@hidrofisiotj</a></p>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Mapa do Google -->
-          <div class="contact-image map-container">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14732.327824835265!2d-41.986381!3d-22.652155!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zUuKAmSBBcm7Ds2JpbyBGcmFuY2lzY28gZGUgRnJlaXRhcyAtIEJhcnJhIGRlIFPDo28gSm_Do28sIENhc2ltaXJvIGRlIEFicmV1IC0gUkosIDI4ODgwLTAwMA!5e0!3m2!1spt-BR!2sbr!4v1"
+          <div class="map-container">
+            <iframe title="Mapa da localização da Hidrofisio"
+              src="https://www.google.com/maps?q=R.+Arn%C3%B3bio+Francisco+de+Freitas,+Barra+de+S%C3%A3o+Jo%C3%A3o,+Casimiro+de+Abreu+-+RJ&output=embed"
               width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- ===== Footer ===== -->
   <footer class="footer">
     <div class="container footer-content">
       <div class="footer-brand">
         <div class="logo">
-          <img src="/assets/logo.png" alt="Hidrofisio Logo" class="brand-logo" />
-          <div>
-            <h2>Hidrofisio</h2>
-            <span>Estética & Saúde</span>
-          </div>
+          <span class="brand-mark brand-mark-tile"><img src="/assets/logo.png" alt="" width="500" height="500" loading="lazy" /></span>
+          <span class="brand-text">
+            <strong>Hidrofisio</strong>
+            <small>Estética &amp; Saúde</small>
+          </span>
         </div>
-        <p>Tratamento de dores, reabilitação funcional, e muito mais. Transformando seu bem-estar com atendimento
-          humanizado.</p>
+        <p>Tratamento de dores, reabilitação funcional e muito mais. Transformando seu bem-estar com atendimento humanizado.</p>
       </div>
 
       <div class="footer-links">
-        <h4>Serviços</h4>
+        <h3>Serviços</h3>
         <ul>
           <li><a href="#servicos">Fisioterapia</a></li>
-          <li><a href="#servicos">Hidroterapia</a></li>
-          <li><a href="#servicos">Pilates e RPG</a></li>
+          <li><a href="#hidroterapia">Hidroterapia</a></li>
+          <li><a href="#pilates">Pilates e RPG</a></li>
           <li><a href="#servicos">Acupuntura e Estética</a></li>
         </ul>
       </div>
 
       <div class="footer-links">
-        <h4>Convênios</h4>
+        <h3>Convênios</h3>
         <ul>
           <li>Unimed</li>
           <li>Bradesco</li>
@@ -257,23 +528,25 @@
       </div>
 
       <div class="footer-links">
-        <h4>Redes Sociais</h4>
+        <h3>Redes sociais</h3>
         <ul>
-          <li><a href="https://www.instagram.com/hidrofisiotj/" target="_blank"><i
-                class="ph-bold ph-instagram-logo"></i> Instagram</a></li>
-          <li><a href="https://wa.me/5522992215762" target="_blank"><i class="ph-bold ph-whatsapp-logo"></i>
-              WhatsApp</a></li>
+          <li><a href="https://www.instagram.com/hidrofisiotj/" target="_blank" rel="noopener"><i
+                class="ph-bold ph-instagram-logo" aria-hidden="true"></i> Instagram</a></li>
+          <li><a href="https://wa.me/5522992215762" target="_blank" rel="noopener"><i
+                class="ph-bold ph-whatsapp-logo" aria-hidden="true"></i> WhatsApp</a></li>
         </ul>
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>&copy; 2026 Hidrofisio Estética & Saúde. Todos os direitos reservados.</p>
+      <p>&copy; 2026 Hidrofisio Estética &amp; Saúde. Todos os direitos reservados.</p>
     </div>
   </footer>
 
   <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/5522992215762" target="_blank" class="floating-wa" aria-label="Fale conosco no WhatsApp">
-    <i class="ph-fill ph-whatsapp-logo"></i>
+  <a href="https://wa.me/5522992215762?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Hidrofisio."
+    target="_blank" rel="noopener" class="floating-wa" aria-label="Fale conosco no WhatsApp">
+    <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>
+    <span>Fale conosco</span>
   </a>
 
   <script type="module" src="/main.js"></script>
