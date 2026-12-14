@@ -1,12 +1,12 @@
 {
   "name": "Hidrofisio Estética & Saúde",
   "short_name": "Hidrofisio",
-  "description": "Fisioterapia, hidroterapia, pilates, RPG, acupuntura e estética.",
+  "description": "Fisioterapia, hidroterapia em piscina aquecida, Pilates, RPG, acupuntura e estética em Barra de São João - RJ.",
   "lang": "pt-BR",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#ffffff",
-  "theme_color": "#1b6ca8",
+  "background_color": "#f9f7f2",
+  "theme_color": "#0e4d64",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
