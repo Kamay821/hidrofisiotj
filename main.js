@@ -1,4 +1,7 @@
 import './style.css';
+import { inject } from '@vercel/analytics';
+
+inject();
 
 const WHATSAPP_NUMBER = '5522992215762';
 const CLINIC_ADDRESS = 'Rua Arnóbio Francisco de Freitas, 60 - Loja 2, Jardim Vila da Prata, Barra de São João, Casimiro de Abreu - RJ, CEP 28880-000';
